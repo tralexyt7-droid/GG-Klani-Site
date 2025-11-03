@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="detail-title">GG Klanı - Ürün Detayı</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght=800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                GG KLANI <i class="fas fa-gamepad"></i>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html#hakkimizda"><i class="fas fa-users"></i> Hakkımızda</a>
+                <a href="products.html" class="products-link nav-button"><i class="fas fa-toolbox"></i> Products</a> 
+                <a href="index.html#iade"><i class="fas fa-undo-alt"></i> İade</a>
+                <a href="index.html#discord" class="nav-button"><i class="fab fa-discord"></i> Discord'a Katıl</a>
+                <a href="#" id="authButton" class="nav-login-button"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            <button class="menu-toggle" aria-label="Menü Aç/Kapat"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="content-section dark-bg detail-page-section">
+        <div class="content-container">
+            <a href="products.html" style="color: #5865F2; text-decoration: none; margin-bottom: 20px; display: inline-block;"><i class="fas fa-arrow-left"></i> Ürün Listesine Geri Dön</a>
+            
+            <div class="product-detail-container">
+                
+                <div class="photo-area">
+                    <img id="product-img" src="" alt="Ürün Görseli" class="product-image">
+                </div>
+
+                <div class="content-area">
+                    <h1 id="product-name">Ürün Adı Yükleniyor...</h1>
+                    <h2 id="product-short-desc">Kısa Açıklama Yükleniyor...</h2>
+                    
+                    <div id="product-features"></div>
+                    <div id="product-pricing"></div>
+                    
+                    <a href="https://discord.gg/ggaZgcUeqQ" target="_blank" class="buy-now-button">
+                        <i class="fas fa-arrow-circle-right"></i> BUY NOW!
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 GG Klanı. Tüm hakları saklıdır. | <a href="index.html#iade">İade Politikası</a></p>
+    </footer>
+
+    <script>
+        // Sayfaya giriş kontrolü (gerekliyse login sayfasına atar)
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!localStorage.getItem('loggedIn')) {
+                window.location.href = 'login-page.html';
+            }
+            updateAuthButton();
+        });
+
+        // Logout Fonksiyonu
+        function handleLogout(e) { e.preventDefault(); localStorage.removeItem('loggedIn'); window.location.href = 'login-page.html'; }
+        
+        // Auth Butonu Güncelleme
+        const authButton = document.getElementById("authButton");
+        function updateAuthButton() {
+            if (localStorage.getItem('loggedIn')) {
+                authButton.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                authButton.onclick = handleLogout;
+            } else {
+                authButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                authButton.onclick = function(e) { e.preventDefault(); window.location.href = 'login-page.html'; };
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateAuthButton);
+
+
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        const PRODUCTS = {
+            'valprivate': {
+                name: "Val-Private Premium",
+                desc: "En Gelişmiş, Tespit Edilemeyen (Undetected) Yazılım",
+                img: "valprivate-mockup.png", 
+                features: ["Perfect Aimbot", "Görsel (ESP) seçenekleri", "Unlock All", "Win 10 & 11 Desteği"],
+                pricing: [{ duration: "1 Gün", price: "$15" }, { duration: "1 Hafta", price: "$55" }, { duration: "1 Ay", price: "$90" }]
+            },
+            'spoofer': {
+                name: "OneClick Spoofer",
+                desc: "HWID Ban Kaldırma ve Donanım Bilgilerini Gizleme Çözümü",
+                img: "spoofer-mockup.png", 
+                features: ["One Click Activation", "Restore Anytime", "BIOS/OS Reinstall Gerekmez", "Tüm donanımlar spoof edilir"],
+                pricing: [{ duration: "1 Ay", price: "$80" }, { duration: "Lifetime", price: "$190" }]
+            },
+            'free': {
+                name: "Free Tools & Access",
+                desc: "Topluluğumuza katılarak ücretsiz Spoofer ve sınırlı araçlara erişim",
+                img: "free-mockup.png", 
+                features: ["Sürekli Güncellenen Ücretsiz Spoofer'lar", "Sınırlı süreli deneme hileleri", "7/24 Destek ekibine erişim", "YouTube Abone Koşulu"],
+                pricing: [{ duration: "Erişim", price: "Ücretsiz" }]
+            }
+        };
+
+        function loadProductDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = PRODUCTS[productId];
+            if (!product) { document.getElementById('product-name').textContent = "Ürün Bulunamadı"; return; }
+
+            document.getElementById('detail-title').textContent = `GG Klanı - ${product.name}`;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-short-desc').textContent = product.desc;
+            document.getElementById('product-img').src = product.img;
+
+            const featuresDiv = document.getElementById('product-features');
+            let featuresHTML = '<h3><i class="fas fa-check-circle"></i> Özellikler:</h3><ul>';
+            product.features.forEach(feature => { featuresHTML += `<li><i class="fas fa-caret-right" style="color:#ffcc00;"></i> ${feature}</li>`; });
+            featuresHTML += '</ul>';
+            featuresDiv.innerHTML = featuresHTML;
+
+            const pricingDiv = document.getElementById('product-pricing');
+            let pricingHTML = '<div class="price-list"><h4><i class="fas fa-money-bill-alt"></i> Fiyatlandırma:</h4><ul>';
+            product.pricing.forEach(item => { pricingHTML += `<li>${item.duration}<span>${item.price}</span></li>`; });
+            pricingHTML += '</ul></div>';
+            pricingDiv.innerHTML = pricingHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+
+</body>
+</html>

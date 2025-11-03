@@ -1,0 +1,285 @@
+/* GENEL SIFIRLAMA VE FONT TANIMLARI */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1a1a1f; 
+    color: #f1f1f1;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* KAPSAYICILAR VE GENEL STİL */
+.content-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.content-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.dark-bg {
+    background-color: #1e1e24; 
+}
+
+/* BAŞLIK STİLLERİ */
+.content-section h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #5865F2; 
+    display: inline-block;
+}
+
+.content-section h2 {
+    color: #ffcc00; 
+    margin-top: 15px;
+    margin-bottom: 10px;
+    border-left: 3px solid #ffcc00;
+    padding-left: 10px;
+    display: inline-block;
+}
+
+.center-text { text-align: center; }
+.intro-text { font-size: 18px; color: #aaa; margin-bottom: 40px; }
+
+/* --- NAVİGASYON (HEADER) --- */
+nav {
+    background-color: rgba(26, 26, 31, 0.9); 
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.nav-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: #5865F2; 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a {
+    color: #f1f1f1;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: #5865F2; }
+
+.nav-button {
+    background-color: #5865F2;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: white !important;
+}
+
+.nav-button:hover { background-color: #4351c4; color: white !important; }
+
+.nav-login-button {
+    margin-left: 15px;
+    background-color: #ffcc00;
+    color: #1e1e24 !important;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.nav-login-button:hover { background-color: #e5b300; color: #1e1e24 !important; }
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- HERO BÖLÜMÜ --- */
+.full-height-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px;
+    overflow: hidden;
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: #ccc;
+}
+
+.hero-actions {
+    margin-top: 30px;
+}
+
+.hero-button {
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-block;
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.primary-button {
+    background-color: #ffcc00;
+    color: #1a1a1f;
+}
+
+.primary-button:hover {
+    background-color: #e5b300;
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid #5865F2;
+}
+
+.secondary-button:hover {
+    background-color: #5865F2;
+    border-color: #5865F2;
+}
+
+/* --- HAKKIMIZDA ve DİĞER BÖLÜMLER --- */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: left; margin-bottom: 60px; }
+.about-grid h2 { font-size: 24px; border-left: 3px solid #5865F2; padding-left: 10px; display: block; }
+.about-grid p { color: #ccc; font-size: 16px; margin-top: 10px; }
+.ekip-container { text-align: center; }
+.ekip-kartlari { display: flex; justify-content: space-around; gap: 30px; margin-top: 40px; }
+.ekip-karti { background-color: #2c2f33; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); flex: 1; min-width: 200px; }
+.ekip-karti i { font-size: 40px; color: #ffcc00; margin-bottom: 10px; }
+.ekip-karti h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
+.iade-grid { display: flex; gap: 30px; text-align: left; margin-top: 40px; }
+.iade-madde { flex: 1; background-color: #2c2f33; padding: 30px; border-radius: 10px; }
+.iade-madde h2 { color: #5865F2; font-size: 22px; border-left: none; padding-left: 0; margin-bottom: 10px; }
+.discord-section { background-color: #5865F2; padding: 100px 0; }
+.discord-sayfasi h1 { color: white; border-bottom-color: white; font-size: 48px; }
+.discord-sayfasi p { color: #e0e0ff; font-size: 18px; margin-bottom: 40px; }
+.discord-davet-butonu { background-color: white; color: #5865F2; text-decoration: none; padding: 15px 40px; border-radius: 50px; font-size: 20px; font-weight: 700; transition: background-color 0.3s; }
+.discord-davet-butonu:hover { background-color: #f1f1f1; }
+footer { text-align: center; padding: 20px 0; background-color: #1a1a1f; border-top: 1px solid #2c2f33; font-size: 14px; color: #aaa; }
+footer a { color: #5865F2; text-decoration: none; }
+
+
+/* --- ÜRÜNLER LİSTESİ STİLLERİ --- */
+.products-page-section { padding-top: 120px; padding-bottom: 80px; min-height: 80vh; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px; }
+.product-card { background-color: #2c2f33; border-radius: 15px; border: 1px solid #444; padding: 30px; transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: center; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(88, 101, 242, 0.2); }
+.product-card h2 { font-size: 28px; color: #5865F2; margin-top: 10px; margin-bottom: 10px; border-left: none; padding-left: 0; }
+.product-card .subtitle { color: #aaa; margin-bottom: 25px; }
+.product-card .card-link { display: block; text-decoration: none; color: inherit; }
+.product-card i { font-size: 50px; color: #ffcc00; margin-bottom: 10px; }
+
+/* --- ÜRÜN DETAY STİLLERİ --- */
+.detail-page-section { padding-top: 120px; padding-bottom: 80px; min-height: 80vh; }
+.product-detail-container { display: flex; gap: 40px; padding: 40px; background-color: #1e1e24; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.4); text-align: left; }
+.photo-area { flex: 1; min-width: 300px; }
+.product-image { width: 100%; height: auto; border-radius: 10px; object-fit: cover; border: 2px solid #5865F2; }
+.content-area { flex: 2; color: #fff; }
+.content-area h1 { color: #ffcc00; margin-top: 0; font-size: 40px; border-bottom: none; }
+.content-area h2 { font-size: 20px; color: #aaa; margin-bottom: 20px; border-left: none; padding-left: 0; }
+.product-features h3, .price-list h4 { color: #fff; margin-top: 25px; margin-bottom: 10px; font-size: 20px; }
+.product-features ul { list-style: none; padding-left: 0; }
+.product-features li { color: #c9c9c9; margin-bottom: 8px; }
+.price-list { margin-top: 20px; padding: 15px; background-color: #2c2f33; border-radius: 8px; }
+.price-list ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 15px; }
+.price-list ul li { background-color: #3a3f44; padding: 8px 15px; border-radius: 5px; font-weight: 600; font-size: 14px; }
+.price-list ul li span { color: #ffcc00; margin-left: 10px; }
+.buy-now-button { display: inline-block; background-color: #5865F2; color: white; padding: 15px 30px; text-decoration: none; border-radius: 50px; margin-top: 30px; font-size: 22px; font-weight: 700; transition: background-color 0.3s ease; }
+.buy-now-button:hover { background-color: #4351c4; }
+
+/* --- MEDYA SORGULARI (RESPONSIVE) --- */
+@media (max-width: 900px) {
+    .hero-title { font-size: 50px; }
+    .about-grid, .iade-grid { grid-template-columns: 1fr; gap: 30px; }
+    .ekip-kartlari { flex-direction: column; gap: 20px; }
+    .product-detail-container { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; flex-direction: column; width: 100%; background-color: rgba(26, 26, 31, 0.95);
+        position: absolute; top: 66px; left: 0; padding-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+    .nav-links.active { display: flex; }
+    .nav-links a { margin: 10px 20px; text-align: left; border-bottom: 1px solid #2c2f33; padding-bottom: 8px; }
+    .nav-button, .nav-login-button { display: block; width: 90%; margin: 10px auto; text-align: center; }
+    .menu-toggle { display: block; }
+    .hero-button { display: block; margin: 15px auto; }
+    .discord-sayfasi h1 { font-size: 36px; }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GG Klanı - All Products</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght=800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                GG KLANI <i class="fas fa-gamepad"></i>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html#hakkimizda"><i class="fas fa-users"></i> Hakkımızda</a>
+                <a href="products.html" class="products-link nav-button"><i class="fas fa-toolbox"></i> Products</a> 
+                <a href="index.html#iade"><i class="fas fa-undo-alt"></i> İade</a>
+                <a href="index.html#discord" class="nav-button"><i class="fab fa-discord"></i> Discord'a Katıl</a>
+                <a href="#" id="authButton" class="nav-login-button"><i class="fas fa-sign-in-alt"></i> Login</a> 
+            </div>
+            <button class="menu-toggle" aria-label="Menü Aç/Kapat"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="content-section dark-bg products-page-section" id="products-list">
+        <div class="content-container">
+            <h1 style="color: #fff;"><i class="fas fa-box-open"></i> All Products</h1>
+            <p class="center-text intro-text">Detaylı özellikler, güncel fiyatlar ve satın alma adımları için ürün adına tıklayın.</p>
+
+            <div class="product-grid">
+                
+                <a href="product-detail.html?id=valprivate" class="card-link">
+                    <div class="product-card">
+                        <i class="fas fa-gem"></i>
+                        <h2>Val-Private Premium</h2>
+                        <p class="subtitle">En Gelişmiş, Tespit Edilemeyen Yazılım</p>
+                    </div>
+                </a>
+
+                <a href="product-detail.html?id=spoofer" class="card-link">
+                    <div class="product-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h2>OneClick Spoofer</h2>
+                        <p class="subtitle">HWID Ban Kaldırma Çözümü</p>
+                    </div>
+                </a>
+
+                <a href="product-detail.html?id=free" class="card-link">
+                    <div class="product-card">
+                        <i class="fas fa-gift"></i>
+                        <h2>Free Tools</h2>
+                        <p class="subtitle">Youtube Aboneliği ile Ücretsiz Erişim</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 GG Klanı. Tüm hakları saklıdır. | <a href="index.html#iade">İade Politikası</a></p>
+    </footer>
+
+    <script>
+        function handleLogout(e) { e.preventDefault(); localStorage.removeItem('loggedIn'); window.location.href = 'login-page.html'; }
+        
+        const authButton = document.getElementById("authButton");
+        function updateAuthButton() {
+            if (localStorage.getItem('loggedIn')) {
+                authButton.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                authButton.onclick = handleLogout;
+            } else {
+                authButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                authButton.onclick = function(e) { e.preventDefault(); window.location.href = 'login-page.html'; };
+            }
+        }
+
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Sayfaya giriş kontrolü (gerekliyse login sayfasına atar)
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!localStorage.getItem('loggedIn')) {
+                window.location.href = 'login-page.html';
+            }
+            updateAuthButton();
+        });
+    </script>
+
+</body>
+</html>

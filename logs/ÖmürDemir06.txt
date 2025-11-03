@@ -1,0 +1,7 @@
+[GAME NAME (SİTEYE GİRİŞ YAPTIĞI AD)] ÖmürDemir06
+"username": "ÖmürDemir06",
+"password": "0614Demir",
+"email": "tralexyt7@gmail.com",
+"registration_date": "03.11.2025 19:13:00",
+------------------------------------------
+!!! UYARI: Şifreler gerçek sistemlerde Hash'lenmelidir.
